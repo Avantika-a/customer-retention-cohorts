@@ -27,7 +27,7 @@ def style(fig, h=360):
     return fig
 
 
-st.title("Customer Retention — UK online retailer, Dec 2010 – Dec 2011")
+st.title("Customer Retention: UK online retailer, Dec 2010 – Dec 2011")
 mm = json.loads((RES / "model_metrics.json").read_text())
 tab1, tab2, tab3, tab4 = st.tabs(["Cohorts", "RFM segments", "Who will buy again? (ML)", "Customer lifetime value"])
 

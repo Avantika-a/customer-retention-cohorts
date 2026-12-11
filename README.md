@@ -6,11 +6,11 @@ Who keeps coming back? Cohort retention and RFM segmentation for a UK online gif
 
 ## Key findings
 
-- **Two-thirds of customers come back:** 65.3% of customers placed a second order, after a median of **51 days**. Repeat customers produce **92.8% of revenue** — retention *is* the business.
-- **New customers retain at roughly half the rate of established ones.** Genuinely new customers (Jan–Jun 2011 cohorts) are 18.7% active one month after their first order and 24.3% by month five. The December 2010 group — every customer already active when the data starts — runs at 32–40% every month.
+- **Two-thirds of customers come back:** 65.3% of customers placed a second order, after a median of **51 days**. Repeat customers produce **92.8% of revenue**: retention *is* the business.
+- **New customers retain at roughly half the rate of established ones.** Genuinely new customers (Jan–Jun 2011 cohorts) are 18.7% active one month after their first order and 24.3% by month five. The December 2010 group, every customer already active when the data starts, runs at 32–40% every month.
 - **Retention climbs into Q4.** Almost every cohort's best month is October–November 2011; the December 2010 group hit **50.2% active in November**. Many customers are wholesalers stocking up for Christmas, so seasonality matters more than cohort age.
 - **Champions are 28% of customers and 67% of revenue** (1,213 customers, median 12 days since last order, 9.5 orders on average).
-- **£796k sits in "At risk" customers:** 606 previously frequent buyers whose last order was a median 135 days ago. They brought in 9.1% of all revenue — more than the Hibernating, Needs-attention and New segments combined — which makes them the obvious win-back target.
+- **£796k sits in "At risk" customers:** 606 previously frequent buyers whose last order was a median 135 days ago. They brought in 9.1% of all revenue, more than the Hibernating, Needs-attention and New segments combined, which makes them the obvious win-back target.
 - **Outside the UK** (Germany, France, Spain) repeat rates are similar or higher (65–71%) with higher spend per customer.
 
 ![Retention curve](images/retention_curve.png)
@@ -18,7 +18,7 @@ Who keeps coming back? Cohort retention and RFM segmentation for a UK online gif
 
 ## Method
 
-**1. Cleaning (`sql/00_clean.sql`)** — 541,909 → **391,150 lines**:
+**1. Cleaning (`sql/00_clean.sql`)**: 541,909 → **391,150 lines**:
 
 | Removed | Why |
 |---|---|
@@ -30,11 +30,11 @@ Who keeps coming back? Cohort retention and RFM segmentation for a UK online gif
 
 Result: 18,402 invoices from 4,334 customers, £8.74M revenue.
 
-**2. Cohorts (`cohort_retention`)** — each customer's cohort is the month of their first invoice; retention = % of the cohort with at least one invoice *N* months later.
+**2. Cohorts (`cohort_retention`)**: each customer's cohort is the month of their first invoice; retention = % of the cohort with at least one invoice *N* months later.
 
-**3. Fair comparison (`retention_curves`)** — a naive "average retention by month" rises over time because later months only contain the oldest, most loyal cohort (survivorship bias). The fixed-cohort comparison avoids that, and separates the December 2010 group (left-censored: existing customers, not new ones).
+**3. Fair comparison (`retention_curves`)**: a naive "average retention by month" rises over time because later months only contain the oldest, most loyal cohort (survivorship bias). The fixed-cohort comparison avoids that, and separates the December 2010 group (left-censored: existing customers, not new ones).
 
-**4. RFM (`rfm_segments`)** — Recency, Frequency and Monetary value each scored 1–5 with `NTILE(5)`, then mapped to segments:
+**4. RFM (`rfm_segments`)**: Recency, Frequency and Monetary value each scored 1–5 with `NTILE(5)`, then mapped to segments:
 
 | Segment | Rule | Customers | % revenue |
 |---|---|---|---|
@@ -47,7 +47,7 @@ Result: 18,402 invoices from 4,334 customers, £8.74M revenue.
 
 ## Recommendations
 
-1. **Win back "At risk" first** — high past value, recently gone quiet.
+1. **Win back "At risk" first**: high past value, recently gone quiet.
 2. **Fix the first 30 days.** The biggest drop is between the first and second order; a second-purchase offer around day 30–50 (before the 51-day median) targets exactly that gap.
 3. **Plan for Q4.** Retention and spend peak in October–November; re-engagement campaigns in late summer catch customers before the peak.
 
